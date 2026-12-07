@@ -77,54 +77,46 @@ player_score=0
 
 
 def get_rand_question(seed):
-    seed+=4
-    seed/=3
+    seed=rand.randint(1,len(df)-2)
     return df.iloc[seed]
 
 
 
-def eval_resp():
+def eval_resp(question):
     global player_score
     user_ans=input("Answer: ")
-    question=get_rand_question(seed)
-    question_text=question.iloc[5]
-    question_value=question["float values"]
+    
     if user_ans=="":
-        pass
-    
+        return 1
+
     elif user_ans in question[' Answer'].lower():
-    
-                print("Correct!!!!")
-                player_score+=question_value
+        return 2
     else:
-        print("Wrong!!!!!!")
-        player_score-=question_value
-    print(question[' Answer'])
-    print(player_score)
+        return 3
+    
 
 def quiz():
     global player_score
     while True:
         
-        question_indx=rand.randint(1,len(df))
-        question= df.iloc[question_indx]
+        question= get_rand_question(1)
         question_text=question.iloc[5]
         question_value=question["float values"]
         print("Question: "+question_text+" | Value: "+question[" Value"]+" | Catagory: "+question[" Category"])
-        user_ans=input("Answer: ")
+        user_ans=eval_resp(question)
 
         
-        if user_ans=="":
+        if user_ans==1:
            pass
-        elif user_ans in question[' Answer'].lower():
+        elif user_ans==2:
         
-                    print("Correct!!!!")
-                    player_score+=question_value
+           print("Correct!!!! \n You Get $"+str(question_value))
+           player_score+=question_value
         else:
-            print("Wrong!!!!!!")
+            print("Wrong! \n You Lose $"+str(question_value))
             player_score-=question_value
-        print(question[' Answer'])
-        print(player_score)
+        print("The answer was: "+question[' Answer'])
+        print("Your Score is now $"+str(player_score))
         print("_______________________________________________________________________________________")
 
 
